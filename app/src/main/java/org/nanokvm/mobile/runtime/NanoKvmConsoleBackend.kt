@@ -345,7 +345,9 @@ internal class NanoKvmConsoleBackend internal constructor(
         var pendingInput: NanoKvmInputSocket? = null
         var inputFailureStatus: Int? = null
         return try {
-            val token = createdClient.api.login(request.profile.username, request.password)
+            val login = org.nanokvm.protocol.NanoKvmProLoginCompat.login(
+                createdClient, request.profile.username, request.password,
+            )
             val probeStartedAt = System.nanoTime()
             val probe = createdClient.api.probeCapabilities()
             val discoveryElapsedMs = ((System.nanoTime() - probeStartedAt) / 1_000_000L)
@@ -355,7 +357,7 @@ internal class NanoKvmConsoleBackend internal constructor(
                 // VM information is the compatibility gate, so an inconclusive optional probe is
                 // retried as a required read and allowed to fail the connection with its real error.
                 ?: createdClient.api.vmInfo()
-            if (!isSupportedNanoKvmApplication(info.application)) {
+            if (!login.isPro && !isSupportedNanoKvmApplication(info.application)) {
                 createdClient.forgetSession()
                 createdClient.close()
                 mutableSession.value = BackendSession(connection = ConnectionState.Failed)
@@ -412,7 +414,7 @@ internal class NanoKvmConsoleBackend internal constructor(
             activateOfflineUpdateGatewayIfCurrent()
             monitorInput(createdInput, checkNotNull(currentMjpegFrameDetectionBinding()))
             monitorApplianceStatus(createdSession)
-            startVideoIfReadyLocked(token)
+            startVideoIfReadyLocked(login.token)
             startPhase3SurfaceWorkIfNeeded()
             startAdministrationSurfaceWorkIfNeeded()
             startOperatorSurfaceWorkIfNeeded()
