@@ -5,13 +5,13 @@ Describe the outcome and why the change is needed.
 ## Scope and risk
 
 - Affected Android versions/devices:
-- Affected NanoKVM hardware/application versions:
+- Android app (NanoKVM Mobile, Comet Mobile or both)
+- Appliance models and application or firmware versions
 - Highest risk: read-only, reversible, persistent, or disruptive/destructive:
 - Recovery behavior after cancellation, disconnect, or an ambiguous response:
 
 For protocol or capability work, identify the stable upstream contract and
-update the [parity ledger](../blob/main/docs/WEBUI_PARITY.md) and applicable
-[appliance case](../blob/main/docs/APPLIANCE_TEST_PLAN.md).
+document the applicable case for each app. [NanoKVM parity ledger](https://github.com/andrewginns/nanokvm-comet-mobile/blob/main/docs/WEBUI_PARITY.md) · [NanoKVM appliance tests](https://github.com/andrewginns/nanokvm-comet-mobile/blob/main/docs/APPLIANCE_TEST_PLAN.md) · [Comet console coverage](https://github.com/andrewginns/nanokvm-comet-mobile/blob/comet-v0.1.3/docs/COMET_CONSOLE_PLAN.md)
 
 ## Verification
 

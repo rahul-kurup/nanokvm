@@ -1,45 +1,15 @@
 # Security policy
 
-This file covers supported versions and vulnerability reporting. Maintainer
-security boundaries and verification guidance are in the
-[technical security model](docs/SECURITY.md).
+Report vulnerabilities in either Android app privately through the shared repository. If GitHub does not show the reporting form, contact the repository owner to arrange a private channel. [Report a vulnerability](https://github.com/andrewginns/nanokvm-comet-mobile/security/advisories/new)
 
-## Supported versions
+## Supported releases
 
-GitHub marks the current production-signed APK as the [latest release](https://github.com/andrewginns/nanokvm-mobile/releases/latest).
-Security fixes are developed on the current 0.3.x source milestone. Earlier
-development APKs use a different debug signing identity and are not a supported
-public distribution channel.
+Security fixes target the current production release of each app. Use the download for your appliance in the README to identify the current signed APK and source tag. Older public releases and debug snapshots are superseded. [Downloads](README.md)
 
-| Version | Security status |
-| --- | --- |
-| Latest GitHub release | Receives critical fixes until superseded |
-| `main` / 0.3.x development | Receives fixes |
-| Debug-signed development snapshots | Superseded; no production update compatibility |
-| Older snapshots | Unsupported |
+## What to include
 
-## Report a vulnerability privately
+Include the app name, version and build, Android version, appliance model and firmware, selected video transport, steps to reproduce and observed impact. For NanoKVM appliance controls, identify any power, network, terminal or other persistent operations involved. Redact private addresses, certificate fingerprints, credentials, typed input and remote screens. Maintainers coordinate validation, remediation, credit and disclosure through the private advisory.
 
-Use [GitHub private vulnerability reporting](https://github.com/andrewginns/nanokvm-mobile/security/advisories/new)
-for this repository. Do not open a public issue or discussion for an
-undisclosed security problem. If GitHub does not show that action, contact the
-owner through the repository profile without including exploit details and ask
-for a private reporting channel.
+## Security model
 
-Include the affected source commit and app version/code, Android version and
-device type, NanoKVM hardware/application version, configured video transport,
-reproduction steps, observed impact, and whether the issue can emit HID, GPIO,
-terminal, script, update, network, or PicoClaw actions without clear user
-intent. Redact passwords, tokens, private hosts, certificate fingerprints,
-terminal contents, and remote framebuffer data. Maintainers will coordinate
-validation, remediation, credit, and disclosure in the private advisory.
-
-## Security boundaries
-
-The app treats each NanoKVM as a separate trust domain, requires HTTPS, and
-scopes certificate decisions and optional protected credentials to one saved
-connection. Changed pins fail closed. Root-equivalent, persistent, destructive,
-and unintended-input paths require explicit user intent and are release
-blockers when their trust or recovery behavior is uncertain. The maintained
-threat boundaries, data flows, mitigations, and verification rules are in the
-[technical security model](docs/SECURITY.md).
+Both apps use HTTPS and scope certificate pins and optional protected passwords to an individual connection. The NanoKVM model also covers appliance administration and WebRTC endpoints. Comet uses its selected HTTPS origin for sign-in, console control and Direct H.264. [NanoKVM technical security model](docs/SECURITY.md) · [Comet security](release/comet/SECURITY.md)

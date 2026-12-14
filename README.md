@@ -1,202 +1,107 @@
-# NanoKVM Mobile
+# NanoKVM Mobile and Comet Mobile
 
-[![Latest release](https://img.shields.io/github/v/release/andrewginns/nanokvm-mobile?label=release)](https://github.com/andrewginns/nanokvm-mobile/releases/latest)
-[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
-[![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84.svg)](#requirements)
+Control a computer from your Android phone or tablet. Install **NanoKVM Mobile** for a Sipeed NanoKVM, or **Comet Mobile** for the original GL.iNet Comet. Both apps connect directly to your appliance over your local network or an existing VPN. They are open source and developed independently of Sipeed and GL.iNet.
 
-NanoKVM Mobile is an unofficial, open-source Android client for a trusted
-[Sipeed NanoKVM](https://github.com/sipeed/NanoKVM). It provides a phone-friendly
-remote console with direct touch, pan and zoom, Android keyboard input, video
-controls, and appliance administration.
+| Your appliance | Signed Android APK and checksum |
+| --- | --- |
+| **Sipeed NanoKVM** Cube or PCIe, appliance application 2.3.2 or later | **[Download NanoKVM Mobile 0.3.26](https://github.com/andrewginns/nanokvm-comet-mobile/releases/tag/v0.3.26)** |
+| **GL.iNet Comet** (GL-RM1), initial stock firmware target 1.10.3 release1 | **[Download Comet Mobile 0.1.7](https://github.com/andrewginns/nanokvm-comet-mobile/releases/tag/comet-v0.1.7)** |
 
-> [!IMPORTANT]
-> This project is independent of Sipeed and is not an official NanoKVM app.
-> It can control real keyboard, mouse, reset, power, network, and update
-> operations. Review the target device before using guarded actions.
+![NanoKVM Full beside the NanoKVM Mobile console, and GL.iNet Comet GL-RM1 beside the Comet Mobile console.](docs/images/readme/android-consoles.png)
 
-![NanoKVM Mobile connects an Android phone to a clearly identified NanoKVM Full device, which controls a remote computer; the phone displays the real app console interface.](docs/images/readme/nanokvm-mobile-overview.png)
+## What you can do
 
-**[Download the latest signed APK](https://github.com/andrewginns/nanokvm-mobile/releases/latest)** |
-**[Build from source](#build-from-source)** |
-**[Report a problem](https://github.com/andrewginns/nanokvm-mobile/issues/new/choose)**
+See the remote display in landscape or portrait, zoom and pan, tap directly or switch to trackpad mode. Use the Android keyboard, a physical keyboard or an external mouse. Clipboard and Android share text open in a local editor for review before the app types the text on the connected computer. Both apps support named profiles, per-profile HTTPS certificate pinning, optional Android-protected passwords and reconnect.
 
-## Features
+| | NanoKVM Mobile | Comet Mobile |
+| --- | --- | --- |
+| Video | Auto tries Direct H.264 and can fall back to MJPEG. Optional WebRTC requires hardware decoding and may contact appliance-supplied ICE servers. | Direct H.264 over the connection to your GL-RM1. |
+| Sign-in | NanoKVM username and password. | Comet username and password, plus a fresh six-digit verification code when enabled. |
+| Device controls | Supported appliances expose guarded power and reset, virtual media, Wake-on-LAN, network and update controls. Terminal, scripts, shortcuts, autostart and PicoClaw depend on the appliance. | Console video, keyboard, pointer, clipboard typing and reconnect. GL cloud pairing, virtual media and appliance administration are outside this release's scope. |
 
-- Saved NanoKVM profiles with explicit HTTPS certificate review and per-device
-  certificate pinning.
-- Direct H.264 video with MJPEG fallback and optional WebRTC-first transport.
-- Direct-touch, trackpad, and external mouse/keyboard input modes, including
-  Android pointer capture where supported.
-- Native Android keyboard input, special keys, and previewed phone clipboard or
-  share-target text typing.
-- Optional Android Keystore-protected passwords unlocked with biometrics or the
-  device screen lock.
-- Guarded power, reset, update, virtual-media, Wake-on-LAN, network, and device
-  administration controls.
-- Foreground-only terminal, script, shortcut, autostart, and PicoClaw tools on
-  appliances that advertise those capabilities.
-- Adaptive Material 3 layouts for compact phones, landscape, large screens,
-  light/dark themes, and optional dynamic colour.
+In Direct mode, each tap goes straight to its own position. Start drags inside the picture. When typing in landscape, use **Extra keys** for Ctrl, Alt and the arrow keys. Open **Controls** for **Fit view**, full screen and session details.
 
-Capability coverage and appliance-specific behavior are documented in
-[the parity ledger](docs/WEBUI_PARITY.md).
-
-## Screenshots
-
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <a href="docs/images/readme/connections.png"><img src="docs/images/readme/connections.png" alt="NanoKVM Mobile connections screen with saved example profiles"></a><br>
-      <strong>Connections</strong>
-    </td>
-    <td width="50%" align="center">
-      <a href="docs/images/readme/profile-editor.png"><img src="docs/images/readme/profile-editor.png" alt="NanoKVM Mobile profile editor showing connection and certificate options"></a><br>
-      <strong>Profile setup</strong>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <a href="docs/images/readme/console.png"><img src="docs/images/readme/console.png" alt="NanoKVM Mobile console showing the live remote display and reachable input controls"></a><br>
-      <strong>Remote console</strong>
-    </td>
-    <td width="50%" align="center">
-      <a href="docs/images/readme/video-settings.png"><img src="docs/images/readme/video-settings.png" alt="NanoKVM Mobile video settings for transport and quality selection"></a><br>
-      <strong>Video settings</strong>
-    </td>
-  </tr>
-</table>
-
-<sub>These are captures of the real Compose UI using reserved example
-addresses and a rights-clear synthetic remote framebuffer. No private device
-data is shown.</sub>
-
-## Requirements
-
-- Android 8.0 (API 26) or newer.
-- NanoKVM application 2.3.2 or newer, reachable over HTTPS on the local network.
-- On Android 17 (API 37), grant **Local network** access when prompted.
-
-The owner ran v0.3.6 with NanoKVM application 2.4.3 for several weeks without
-reporting issues. Hardware-dependent features are available when the appliance
-advertises the corresponding capability.
-
-Private and self-signed certificates are supported through explicit review and
-per-profile pinning. The app does not install a global CA or use a global
-trust-all transport.
+NanoKVM uses Shift+wheel for horizontal scrolling. Comet supports both wheel axes. Review the active target before sending shortcuts, typing clipboard contents or using a power control. See the model-specific details in the [NanoKVM compatibility ledger](docs/WEBUI_PARITY.md) and the [Comet release notes](https://github.com/andrewginns/nanokvm-comet-mobile/releases/tag/comet-v0.1.7).
 
 ## Install and update
 
-1. Open the [latest GitHub release](https://github.com/andrewginns/nanokvm-mobile/releases/latest).
-2. Download the `.apk` and its accompanying `SHA256SUMS` file.
-3. Compare the APK checksum, then allow installation from your browser or file
-   manager when Android asks. GitHub APK updates are manual.
+1. Use the download for your appliance above. Both apps require Android 8.0 or later. On Android 17, grant **Local network** access when prompted.
+2. From the same release, download the `.apk` and its matching `-SHA256SUMS.txt`. Compare the APK's SHA-256 with its entry. Use `Get-FileHash -Algorithm SHA256 <apk>` in PowerShell, `sha256sum <apk>` on Linux or `shasum -a 256 <apk>` on macOS. Each release also includes its signing-certificate fingerprint and exact source.
+3. Open the verified APK and allow installation from that source if Android prompts. Choose **Update** to upgrade an existing installation of the same production app. GitHub APK updates are manual.
 
-Published APKs use the production signing certificate recorded on each release.
-A development/debug APK cannot update a production-signed installation. Do not
-uninstall merely to bypass a signature mismatch: uninstalling removes saved
-profiles, certificate pins, and protected credentials.
+You can install both apps side by side. Each has its own Android package, signing certificate, profiles, pins and protected passwords. A signature mismatch means Android cannot install that APK as an update. Uninstalling removes the app's saved profiles, certificate pins and protected credentials.
 
-The current production signing-certificate SHA-256 is:
+## Connect to your device
 
-```text
-B8:C5:6C:A6:A2:29:C8:5C:D8:29:DA:21:CF:69:72:19:E2:D1:A1:D5:F9:4D:65:87:19:EB:FA:9E:90:90:75:FD
-```
+Tap **Add connection** for your first device, or **Add** above the list for another one. If you paste an HTTPS address into **Host or IP address**, review the suggestion and tap **Fill host and port** to use it.
 
-Release assets include the APK checksum, signer evidence, exact source archive,
-dependency inventory, SBOM, licences, and notices. Maintainer signing and
-provenance requirements are documented in [Distribution](docs/DISTRIBUTION.md).
+**NanoKVM Mobile**
 
-## Quick start
+1. Enter a profile name, the NanoKVM hostname or IP address, HTTPS port and username, then choose **Save connection**.
+2. Choose **Connect**. If the app asks you to trust a certificate, compare its fingerprint with your appliance through a trusted channel before accepting it. Enter your NanoKVM password.
+3. Tap the keyboard button to type, or open the console controls with the gear button. Choose **Video settings** to select a transport. Additional appliance controls appear under **More actions** when available.
 
-1. Select **Add a NanoKVM profile**, then enter the device hostname or IP
-   address, HTTPS port, and username.
-2. Connect, review an untrusted private certificate if prompted, and enter the
-   NanoKVM password. Saving it is always a separate opt-in choice.
-3. Use the console's keyboard, clipboard typing, view pad, input mode, video,
-   power, and **More actions** controls as needed.
+**Comet Mobile**
 
-## Known limitations
+1. Enter a profile name, your GL-RM1 hostname or IP address, HTTPS port and username. Enable **Ask for a verification code at sign-in** if your Comet uses two-factor authentication, then choose **Save connection**.
+2. Choose **Connect**, review the appliance certificate and enter your Comet password. Enter the current six-digit code in its separate prompt when asked.
+3. The Direct H.264 console opens when the appliance supplies a picture. Use direct touch for pointing or the trackpad for relative mouse input. Use reconnect if the session drops.
 
-- Appliance and hardware-specific features are hidden, disabled, or read-only
-  when the NanoKVM does not advertise the required capability.
-- WebRTC is attempted first only when explicitly selected and may contact
-  appliance-supplied ICE/STUN/TURN endpoints before falling back to H.264 or
-  MJPEG.
-- Phone clipboard and share-target text can be edited in a local multiline
-  review before explicitly sending it. The edited text is split into bounded
-  1,024-byte UTF-8 chunks when needed and typed as one USB HID operation.
-  Pasted line breaks use Shift+Enter. This is not a shared or bidirectional
-  host clipboard, and the remote application still decides what shortcuts do.
-- Horizontal scrolling uses Shift+wheel compatibility because NanoKVM exposes
-  one wheel axis, so behavior depends on the remote operating system and app.
-- Virtual-media URLs are fetched by the appliance, not downloaded to the phone.
-- Terminals, scripts, updates, network changes, power controls, and PicoClaw can
-  disrupt the appliance or controlled host and require deliberate confirmation.
+Saving a password is optional in both apps and requires Android biometrics or the device screen lock. Each app asks you to review a changed certificate before connecting again.
+
+To reconnect to your last successful connection when you open either app, enable **Reconnect on launch** in Settings on the connections screen.
+
+### When the keyboard can’t type a character
+
+The clipboard editor checks the entire draft against the selected US or UK keyboard. You can edit the first unsupported character at the position shown. For a copied file reference, keeping just the path may be enough.
+
+To preserve unsupported characters in non-private text, focus an empty address bar in the remote browser first. In the phone clipboard preview, choose **Copy via remote browser**, review the address and tap **Send address**. Wait for typing to finish, then press Enter on the remote computer. Select and copy the page text and paste it where you need it.
+
+The address contains the text. The browser may save it or send it to a search provider. This option is unavailable for Android-marked sensitive clips and for text that cannot be represented faithfully within the 65,536-byte address limit.
+
+## Screenshots
+
+These screenshots show earlier releases with synthetic remote displays. In the current versions, **Add** sits above your saved connections and the console controls have a new layout. Select a thumbnail to see it at full size.
+
+### NanoKVM Mobile
+
+[![NanoKVM Mobile landscape console showing the remote system dashboard and input controls.](docs/images/readme/nano/console.png)](docs/images/readme/nano/console.png)
+
+<a href="docs/images/readme/nano/connections.png"><img src="docs/images/readme/nano/connections.png" width="230" alt="NanoKVM Mobile saved connections with a named example appliance."></a>
+<a href="docs/images/readme/nano/video-settings.png"><img src="docs/images/readme/nano/video-settings.png" width="230" alt="NanoKVM Mobile video settings showing the transport choices."></a>
+
+*NanoKVM Mobile showing saved connections and the video transport settings.*
+
+### Comet Mobile
+
+[![Comet Mobile landscape console showing an HDMI colour-bar pattern and the GL-RM1 console controls.](docs/images/readme/comet/console.png)](docs/images/readme/comet/console.png)
+
+<a href="docs/images/readme/comet/connections.png"><img src="docs/images/readme/comet/connections.png" width="230" alt="Comet Mobile saved connections with a named GL-RM1 example appliance."></a>
+<a href="docs/images/readme/comet/profile-editor.png"><img src="docs/images/readme/comet/profile-editor.png" width="230" alt="Comet Mobile profile editor showing the option to request a verification code at sign-in."></a>
+
+*Comet Mobile showing saved connections and the optional two-factor sign-in setting.*
 
 ## Build from source
 
-Install Android Studio, or install JDK 21 plus the Android SDK command-line
-tools, platform 37, and platform-tools, then accept the SDK licences. Configure
-the SDK through Android Studio, `ANDROID_HOME`, or a local untracked
-`local.properties` file before building. Gradle installs the compatible Android
-Build Tools 36.0.0 package when it is not already present.
+Install JDK 21 and Android SDK platform 37, accept the SDK licences, and configure the SDK in Android Studio, `ANDROID_HOME` or an untracked `local.properties` file. Clone the repository, then check out the tag for the app you want to build. These public tags contain both Gradle flavours.
 
 ```shell
-git clone https://github.com/andrewginns/nanokvm-mobile.git
-cd nanokvm-mobile
+git clone https://github.com/andrewginns/nanokvm-comet-mobile.git
+cd nanokvm-comet-mobile
 ```
 
-Windows PowerShell:
+| | NanoKVM Mobile | Comet Mobile |
+| --- | --- | --- |
+| Published source | `git switch --detach v0.3.26` | `git switch --detach comet-v0.1.7` |
+| Build on macOS or Linux | `./gradlew --dependency-verification=strict :app:assembleNanoDebug` | `./gradlew --dependency-verification=strict :app:assembleCometDebug` |
+| Debug APK directory | `app/build/outputs/apk/nano/debug/` | `app/build/outputs/apk/comet/debug/` |
 
-```powershell
-.\gradlew.bat --no-problems-report --dependency-verification=strict :app:assembleDebug
-```
+On Windows use `.\gradlew.bat` in place of `./gradlew`. Local debug builds use the build machine's debug certificate. Use your app's signed GitHub release for an in-place production update. Maintainers can find the per-product verification and signing procedures in the [shared build's distribution guide](https://github.com/andrewginns/nanokvm-comet-mobile/blob/v0.3.26/docs/DISTRIBUTION.md).
 
-macOS or Linux:
+## Privacy, support and licence
 
-```shell
-./gradlew --no-problems-report --dependency-verification=strict :app:assembleDebug
-```
+Profiles and protected credentials stay on your Android device. Neither app uses a developer-operated service, advertising, analytics or automatic crash reporting. Read the notice for your app for details about credentials, console contents and network traffic. [NanoKVM privacy](PRIVACY.md) · [Comet privacy](release/comet/PRIVACY.md)
 
-The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. It uses the
-local machine's debug certificate and cannot update the published APK. Do not
-share it as an update build. `main` identifies itself as the next development
-version; check out a release tag when you need the exact source for a published
-APK.
+Report bugs or request features through the shared issue tracker. Include the app name and version, appliance model and firmware. Keep credentials, private addresses, certificate fingerprints and remote-screen contents out of public reports. Report vulnerabilities privately. [GitHub Issues](https://github.com/andrewginns/nanokvm-comet-mobile/issues/new/choose) · [Security reporting](SECURITY.md) · [Comet security](release/comet/SECURITY.md)
 
-For a private update to an existing development installation, use
-`scripts/build-development-update.ps1` with the preceding APK and the established
-external development keystore, as required by [AGENTS.md](AGENTS.md). Add
-`-Compact` for an attachment under 20 MiB: this uses the existing optimized
-`benchmark` variant and compresses native libraries while retaining all four
-ABIs. It is signed with the same development identity and is not a production
-release. Android extracts the compressed native libraries during installation.
-
-The complete maintainer verification commands are in
-[Testing](docs/TESTING.md).
-
-## Privacy, security, and support
-
-NanoKVM Mobile has no developer-operated service, advertising, analytics,
-telemetry, or automatic crash reporting. Profiles and protected credentials are
-stored locally on the Android device; connections go to endpoints selected by
-the user or supplied by the trusted NanoKVM during transport negotiation.
-
-- Read the [privacy notice](PRIVACY.md), [security policy](SECURITY.md), and
-  [technical security model](docs/SECURITY.md).
-- Report ordinary defects through
-  [GitHub Issues](https://github.com/andrewginns/nanokvm-mobile/issues/new/choose).
-- Report vulnerabilities privately through
-  [GitHub Security Advisories](https://github.com/andrewginns/nanokvm-mobile/security/advisories/new).
-
-Never include passwords, tokens, private hosts, certificate fingerprints,
-terminal contents, or framebuffer data in a public report.
-
-## Contributing and license
-
-Issues and pull requests are welcome; see [Contributing](CONTRIBUTING.md).
-User-visible changes are recorded in the [changelog](CHANGELOG.md).
-NanoKVM Mobile is licensed under the
-[GNU General Public License v3.0 or later](LICENSE).
-Packaged dependency terms are recorded in the
-[third-party notices](THIRD_PARTY_NOTICES.md).
+Both apps are licensed under GPL-3.0-or-later. Product-specific release notes accompany every APK. [Contributing](CONTRIBUTING.md) · [Releases](https://github.com/andrewginns/nanokvm-comet-mobile/releases) · [Licence](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

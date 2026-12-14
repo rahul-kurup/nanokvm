@@ -30,7 +30,7 @@ class AboutDialogInstrumentedTest {
     @Test
     fun releaseIdentitySourceAndOfflineDocumentsAreReachable() {
         val uriHandler = RecordingUriHandler()
-        val sourceUrl = "https://github.com/andrewginns/nanokvm-mobile/tree/v0.3.6"
+        val sourceUrl = "https://github.com/andrewginns/nanokvm-comet-mobile/tree/v0.3.6"
         composeRule.setContent {
             CompositionLocalProvider(LocalUriHandler provides uriHandler) {
                 NanoKvmTheme {

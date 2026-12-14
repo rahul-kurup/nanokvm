@@ -1,41 +1,29 @@
-# Image provenance
+# README artwork and screenshots
 
-The public README uses only synthetic fixtures, reserved example addresses, and
-captures of NanoKVM Mobile's real Compose UI. No private appliance or remote
-computer data is included.
+## Android interfaces
 
-## Overview graphic
+The six screenshots were captured on 1 December 2026 from the public production APKs on a dedicated Android 16 (API 36) emulator. Both apps used the same 900 × 1800 display and dark theme. Landscape captures are 1800 × 900. The saved connections use reserved example domains and TEST-NET addresses. Captures use 320 dpi except for the NanoKVM video settings, captured at 252 dpi to show all transport choices.
 
-`readme/nanokvm-mobile-overview.png` is the 1024 x 500 README graphic. Its final
-bitmap source is retained as `source/nanokvm-mobile-overview-source.png`.
+| File under `readme/` | What is on screen |
+| --- | --- |
+| `nano/connections.png` | NanoKVM Mobile's saved connection list |
+| `nano/console.png` | NanoKVM Mobile rendering a synthetic system dashboard |
+| `nano/video-settings.png` | NanoKVM Mobile's transport and video controls |
+| `comet/connections.png` | Comet Mobile's saved connection list |
+| `comet/console.png` | Comet Mobile rendering a synthetic HDMI colour-bar signal |
+| `comet/profile-editor.png` | Comet Mobile's profile editor with optional verification-code sign-in enabled |
 
-The illustration was finalized with OpenAI image generation on 9 August 2026.
-The final edit used:
+The apps connected through Android's loopback interface to disposable local HTTPS fixtures. The synthetic monitor signals were encoded to H.264 and decoded by the apps. The screenshots show the apps' own Android controls. [NanoKVM Mobile 0.3.21, build 31](https://github.com/andrewginns/nanokvm-comet-mobile/releases/tag/v0.3.21) · [Comet Mobile 0.1.3, build 4](https://github.com/andrewginns/nanokvm-comet-mobile/releases/tag/comet-v0.1.3)
 
-- the preceding synthetic overview illustration for its composition;
-- `readme/console.png`, a real app capture, for the phone screen; and
-- Sipeed's official
-  [NanoKVM Full product image](https://wiki.sipeed.com/hardware/assets/NanoKVM/introduce/NanoKVM_3.png)
-  as a hardware reference.
+## Overview and social preview
 
-The device was redrawn in the illustration's dark vector-like style rather than
-copying the product photograph. The restrained `NanoKVM` label identifies the
-compatible hardware; this project is independent of Sipeed. The final canvas is
-a centre crop followed by a high-quality resize from the retained source.
+`readme/android-consoles.png` is the 1280 × 640 master for the README and GitHub social preview. The two halves pair an original hardware illustration with the corresponding, unaltered console screenshot. The layout is editable. Open the source HTML in Chromium at a 1280 × 640 viewport and 1× device scale to export it. [Layout source](source/android-consoles.html) · [Hardware illustration](source/device-illustrations.png)
 
-The Sipeed photograph is not stored or redistributed by this repository. A
-future revision should prefer a project-owned hardware photograph or explicit
-permission so that the visual-reference provenance is unambiguous.
+The project created the hardware illustration with OpenAI's built-in image generation on 1 December 2026. The visual references were the black NanoKVM Full and the original GL-RM1 enclosure in the manufacturers' diagrams. Their product names identify compatible hardware. [Sipeed hardware reference](https://wiki.sipeed.com/hardware/assets/NanoKVM/introduce/NanoKVM_3.png) · [GL.iNet hardware reference](https://docs.gl-inet.com/kvm/en/user_guide/gl-rm1/product_overview/)
 
-## Interface screenshots
+<details>
+<summary>Hardware illustration prompt</summary>
 
-The four `readme/*.png` phone screenshots were captured from the production
-Compose screens on 3 August 2026 using a controlled API 37 emulator. They use
-the reserved hostname `kvm.example.com`, TEST-NET address `192.0.2.44`, and no
-password or certificate fingerprint.
+Create one original two-device industrial illustration sheet for the open-source Android remote console README. Wide 2:1 horizontal canvas in two equal halves on a continuous solid very dark navy background #0b1320. Left half: a single black Sipeed NanoKVM Full cube, like the black cube on the right in reference 1, with top small cyan OLED and two tiny buttons, its three vertically stacked front ports. Right half: a single low, wide silver graphite GL.iNet Comet GL-RM1 box with softly rounded machined corners, as in the rear three-quarter view on the right of reference 2, show USB-A, HDMI input and USB-C ports. Draw these as original restrained studio product illustrations in a matching slightly elevated three-quarter perspective, with realistic materials, crisp edges and minimal shadows. Flood both with soft neutral light and subtle teal or steel-blue edge light. Centre each device in its half with generous breathing room and equal visual weight, isolated from the other. No cables, phones, screens other than the tiny cube display, titles, callouts, stickers, diagrams, framing lines, background decoration, UI or human hands. The two reference sheets are for industrial shape only. This hardware layer will be combined with actual app screenshots and typography in the finished banner.
 
-The console screenshots show a rights-clear synthetic framebuffer: a generic
-dark code workspace and system-health dashboard containing no people, readable
-prose, credentials, private endpoints, logos, trademarks, personal data, or
-third-party interface branding. The capture path used instrumentation-only
-state and did not weaken the production app's secure-screen behavior.
+</details>

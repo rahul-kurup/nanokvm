@@ -4,7 +4,11 @@ Use JDK 21 and Android SDK platform 37. The project emits Java 17 bytecode.
 Run Gradle with the checked-in wrapper and strict dependency verification; do
 not refresh `gradle/verification-metadata.xml` as a side effect of testing.
 
-## Local build gate
+## Product builds
+
+Check out the release tag for the app under test. In the shared source, `./gradlew verifyDeviceBuilds` builds and tests both products. Record the app, appliance model, firmware and Android version for device results. [Tagged testing guide](https://github.com/andrewginns/nanokvm-comet-mobile/blob/v0.3.21/docs/TESTING.md) · [Comet console coverage](https://github.com/andrewginns/nanokvm-comet-mobile/blob/comet-v0.1.3/docs/COMET_CONSOLE_PLAN.md)
+
+## NanoKVM local build gate
 
 Before requesting review, run:
 

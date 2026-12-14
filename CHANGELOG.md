@@ -1,9 +1,11 @@
 # Changelog
 
-This project follows semantic versioning for source milestones. Android version
-codes are monotonically increasing: changed APK bytes that are shared or
-published must never reuse an older code. No entry below represents an approved
-production release unless it explicitly says so.
+NanoKVM Mobile and Comet Mobile have independent release histories and Android
+version codes. Each signed APK has its own release notes. Select your app in the
+[download table](README.md) to find the current release.
+
+The entries below record NanoKVM source milestones on this branch. Published
+releases record the exact tag, APK and build that shipped.
 
 ## Unreleased
 

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>NanoKVM Mobile and Comet Mobile artwork</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { width: 1280px; height: 640px; margin: 0; overflow: hidden; }
+  body { background: #07111c; color: #f2f6f8; font-family: Inter, Roboto, "Segoe UI", sans-serif; }
+  main { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+  article { position: relative; padding: 29px 40px; }
+  article + article { border-left: 1px solid #273744; }
+  h1, p { position: relative; z-index: 1; }
+  h1 { margin: 0; font-size: 42px; line-height: 1.18; font-weight: 650; letter-spacing: -1.2px; }
+  p { margin: 4px 0 0; color: #89e0c7; font-size: 22px; }
+  .comet p { color: #a1ceff; }
+  .hardware {
+    position: absolute; width: 247px; height: 247px; left: calc(50% - 123.5px); top: 98px;
+    background: url("device-illustrations.png") left center / 200% 100% no-repeat;
+    mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent),
+                linear-gradient(transparent, black 10%, black 88%, transparent);
+    mask-composite: intersect;
+  }
+  .comet .hardware { background-position: 91% center; }
+  .console {
+    position: absolute; left: 40px; bottom: 28px; width: 560px;
+    display: block; border: 2px solid #3a4d59; border-radius: 16px; padding: 4px; background: #101922;
+  }
+</style>
+<main>
+  <article>
+    <h1>NanoKVM Mobile</h1>
+    <p>Sipeed NanoKVM Full</p>
+    <div class="hardware" role="img" aria-label="NanoKVM Full cube"></div>
+    <img class="console" src="../readme/nano/console.png" alt="NanoKVM Mobile console with a synthetic system dashboard">
+  </article>
+  <article class="comet">
+    <h1>Comet Mobile</h1>
+    <p>GL.iNet Comet (GL-RM1)</p>
+    <div class="hardware" role="img" aria-label="GL.iNet GL-RM1"></div>
+    <img class="console" src="../readme/comet/console.png" alt="Comet Mobile console displaying HDMI colour bars">
+  </article>
+</main>
+</html>

@@ -1,6 +1,6 @@
 # October 2026 dependency review
 
-This review accompanies [PR #15](https://github.com/andrewginns/nanokvm-mobile/pull/15),
+This review accompanies [PR #15](https://github.com/andrewginns/nanokvm-comet-mobile/pull/15),
 starting from Dependabot head `3b7af946e4a2e1f2eb19e7e6eda463bff6e9b5f5`
 and main `9c54ad28313017abb2a8164b012a25ebf866b311`.
 

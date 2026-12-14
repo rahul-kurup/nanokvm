@@ -1,4 +1,6 @@
-# Privacy notice
+# NanoKVM Mobile privacy notice
+
+Comet Mobile has its own notice covering local HTTPS, verification codes and Direct H.264. [Comet Mobile privacy](release/comet/PRIVACY.md)
 
 NanoKVM Mobile is an open-source client for a NanoKVM appliance selected by the
 user. It has no developer-operated service, analytics, advertising, telemetry,

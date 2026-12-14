@@ -1,24 +1,23 @@
 # GitHub APK release checklist
 
-Use this checklist when publishing new APK bytes. Keep each release record with
-its GitHub release. [Latest release](https://github.com/andrewginns/nanokvm-mobile/releases/latest)
+Run the checks for the product being released and keep the results with its GitHub release. Use the scripts and target metadata at the source tag. [Per-product distribution guide](https://github.com/andrewginns/nanokvm-comet-mobile/blob/v0.3.21/docs/DISTRIBUTION.md)
 
 ## Release identity
 
-- [ ] `versionName` and `versionCode` are higher than the latest published APK.
+- [ ] `versionName` and `versionCode` are higher than the previous published APK for this product.
 - [ ] `CHANGELOG.md` and the release notes describe user-visible changes,
   compatibility, privacy/security effects, and known limitations.
 - [ ] The worktree is clean and the source is frozen under the recorded release
   tag and commit.
 - [ ] The exact preceding production APK and the public signing lineage in
-  `release/production-signing-lineage.json` are available.
+  the product's source tag are available. NanoKVM uses `release/production-signing-lineage.json` and Comet uses `release/comet/production-signing-lineage.json`.
 
 ## Build and review
 
 - [ ] The full strict local gate in [Testing](TESTING.md) passes with JDK 21.
 - [ ] Dependency changes have reviewed verification metadata, inventory,
   licences, source locations, and vulnerability dispositions.
-- [ ] `NanoKVM-Mobile-X.Y.Z-runtime-sources.json` maps every resolved external
+- [ ] The product's `-runtime-sources.json` manifest maps every resolved external
   runtime component/family to an exact source revision and hashed retained
   archive, or explicitly marks metadata-only entries, as defined in
   [Distribution](DISTRIBUTION.md).
@@ -34,9 +33,8 @@ its GitHub release. [Latest release](https://github.com/andrewginns/nanokvm-mobi
   without clearing profiles, pins, or protected credentials.
 - [ ] A representative physical Android phone runs connection, certificate
   review, login, first frame, keyboard/pointer input, foreground recovery, and
-  reconnect against a real NanoKVM.
-- [ ] H.264 and MJPEG are exercised; WebRTC is exercised when the release or
-  target uses it. The NanoKVM hardware and application version are recorded.
+  reconnect against the targeted appliance.
+- [ ] Exercise NanoKVM Direct H.264, MJPEG and applicable WebRTC paths, or Comet Direct H.264 and optional two-factor sign-in, as appropriate. Record the model and firmware or application version.
 - [ ] Changed features pass their applicable cases in
   [the appliance test plan](APPLIANCE_TEST_PLAN.md). Destructive cases use a
   disposable or recovery-capable target.
@@ -61,9 +59,11 @@ scope in the release notes.
   release notes.
 - [ ] The published checksum, source link, APK download, and in-app About
   documents are checked from the public release page.
+- [ ] Publish NanoKVM under `vX.Y.Z` or Comet under `comet-vX.Y.Z`. Set Comet releases to `--latest=false` to preserve the NanoKVM download at `/releases/latest`.
+- [ ] Refresh the released product's download, source tag and release-specific references in the README. Open both download links and confirm each leads to its own signed APK and checksum.
 - [ ] A rollback or withdrawal note is ready for signing, trust, credential,
   unintended-input, data-loss, or corresponding-source defects.
 
 Record the release owner, date, tag/commit, APK SHA-256, signing certificate
-SHA-256, Android device, NanoKVM hardware/application version, and the outcome
+SHA-256, Android device, app, appliance model and firmware version, and the outcome
 of each applicable check with the release evidence.

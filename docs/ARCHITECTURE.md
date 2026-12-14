@@ -1,4 +1,6 @@
-# Architecture
+# Android console architecture
+
+NanoKVM Mobile and Comet Mobile share the Compose console, profile handling and input UI in their published source. Each flavour selects its own transport and set of appliance controls. The diagram below describes the NanoKVM adapter. [Shared source](https://github.com/andrewginns/nanokvm-comet-mobile/tree/v0.3.21) · [Comet console architecture](https://github.com/andrewginns/nanokvm-comet-mobile/blob/comet-v0.1.3/docs/COMET_CONSOLE_PLAN.md)
 
 NanoKVM Mobile uses three production Android library/application modules and one
 test-only performance module. The boundaries follow ownership and delivery

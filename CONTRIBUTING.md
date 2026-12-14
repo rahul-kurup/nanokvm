@@ -1,15 +1,11 @@
 # Contributing
 
-Issues and pull requests are welcome. NanoKVM Mobile controls real keyboard,
-mouse, power, network, update, and root-level appliance functions, so changes
-that affect trust, credentials, remote input, or destructive operations need
-extra care.
+Both apps accept contributions here. Identify the Android app and appliance in each issue or pull request. Both consoles send real keyboard and mouse input. NanoKVM also exposes power, network, update and root-level appliance functions.
 
 ## Set up the project
 
 Use JDK 21, Android SDK platform 37, and the checked-in Gradle wrapper. The
-project emits Java 17 bytecode. Follow the build steps in the [README](README.md)
-and run Gradle with strict dependency verification.
+project emits Java 17 bytecode. Check out the source tag for the product you are testing and run Gradle with strict dependency verification. [Build from source](README.md#build-from-source)
 
 Before starting a substantial UX, protocol, storage, security, or distribution
 change, open an issue describing the intended behavior and compatibility scope.
@@ -34,7 +30,7 @@ Start with the [architecture](docs/ARCHITECTURE.md),
 - persistent, disruptive, or destructive actions require an explicit review
   of their target and consequence.
 
-Protocol changes must cite a stable upstream NanoKVM tag or commit and update
+Protocol changes must cite the relevant upstream revision or stock firmware. For NanoKVM, update
 the relevant contract note, parity row, tests, and appliance case. Capability
 discovery uses safe reads; never invoke a destructive write to discover support.
 
@@ -44,8 +40,9 @@ text, and compact/expanded layouts.
 
 ## Verify the change
 
-Run the smallest relevant tests while developing. Before requesting review,
-run the full local gate:
+Run the smallest relevant tests while developing. For the shared product source use the release tag's `verifyDeviceBuilds` task and exercise the affected flavour. [Tagged build instructions](https://github.com/andrewginns/nanokvm-comet-mobile/blob/v0.3.21/README.md#build-from-source)
+
+For the NanoKVM-only source on this branch use the following local gate.
 
 ```powershell
 .\gradlew.bat --no-problems-report --no-configuration-cache --dependency-verification=strict test lintRelease assembleRelease bundleRelease assembleBenchmark :app:verifyReleaseProfiles :macrobenchmark:assembleBenchmark :app:verifyReproducibleSbomMetadata
@@ -54,7 +51,7 @@ run the full local gate:
 The full gate disables the configuration cache because its metadata checks read
 and compare complete generated documents. The repository intentionally uses
 local verification rather than hosted CI. Record the source commit, exact
-commands, and device or NanoKVM coverage you actually ran. See
+commands, and Android and appliance coverage you actually ran. See
 [Testing](docs/TESTING.md) for instrumentation, profile, benchmark, and
 appliance commands.
 

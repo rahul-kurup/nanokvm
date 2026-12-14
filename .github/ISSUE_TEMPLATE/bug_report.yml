@@ -1,11 +1,21 @@
 name: Bug report
-description: Report a reproducible NanoKVM Mobile problem without including secrets.
+description: Report a problem with NanoKVM Mobile or Comet Mobile.
 title: "[Bug]: "
 body:
   - type: markdown
     attributes:
       value: |
         Do not use a public issue for a security vulnerability. Use **Security → Advisories → Report a vulnerability** instead. Never attach passwords, tokens, private hosts, certificate fingerprints, or an unredacted remote screen.
+  - type: dropdown
+    id: product
+    attributes:
+      label: Android app
+      options:
+        - NanoKVM Mobile
+        - Comet Mobile
+        - Both apps
+    validations:
+      required: true
   - type: input
     id: app_version
     attributes:
@@ -23,11 +33,11 @@ body:
     validations:
       required: true
   - type: input
-    id: nanokvm
+    id: appliance
     attributes:
-      label: NanoKVM target
+      label: Appliance model and firmware
       description: Hardware type and application/image version. Do not include its address, key, password, or certificate fingerprint.
-      placeholder: "Cube, application 2.4.3"
+      placeholder: "NanoKVM Cube, application 2.4.3, or Comet GL-RM1, firmware 1.10.3 release1"
     validations:
       required: true
   - type: dropdown
@@ -52,7 +62,7 @@ body:
     id: transport
     attributes:
       label: Video transport
-      description: If relevant, state Auto, WebRTC, H.264, or MJPEG and any observed fallback.
+      description: For NanoKVM, include the selected mode and any fallback. Comet uses Direct H.264.
   - type: textarea
     id: steps
     attributes:

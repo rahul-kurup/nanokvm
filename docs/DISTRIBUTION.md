@@ -1,7 +1,6 @@
 # Publishing a signed GitHub APK
 
-NanoKVM Mobile distributes public APKs through GitHub Releases. A local debug,
-benchmark, or unsigned release build is not a publishable artifact.
+NanoKVM Mobile and Comet Mobile each distribute a signed APK through this repository's GitHub Releases. NanoKVM uses `vX.Y.Z` tags. Comet uses `comet-vX.Y.Z` and publishes with `--latest=false`. Select the product's source tag, signing lineage and preceding APK for each update. The instructions below describe the NanoKVM lineage. Use the tagged per-product guide for both releases. [Shared distribution guide](https://github.com/andrewginns/nanokvm-comet-mobile/blob/v0.3.21/docs/DISTRIBUTION.md)
 
 ## Signing model
 

@@ -5,7 +5,17 @@ body:
   - type: markdown
     attributes:
       value: |
-        Check `docs/WEBUI_PARITY.md` first. A native presentation may replace a browser-specific WebUI feature when it preserves the useful outcome and safety boundary.
+        See the [NanoKVM compatibility ledger](https://github.com/andrewginns/nanokvm-comet-mobile/blob/main/docs/WEBUI_PARITY.md) or the [Comet console scope](https://github.com/andrewginns/nanokvm-comet-mobile/releases/tag/comet-v0.1.3) for current coverage.
+  - type: dropdown
+    id: product
+    attributes:
+      label: Android app
+      options:
+        - NanoKVM Mobile
+        - Comet Mobile
+        - Both apps
+    validations:
+      required: true
   - type: textarea
     id: problem
     attributes:
@@ -22,8 +32,8 @@ body:
   - type: input
     id: compatibility
     attributes:
-      label: NanoKVM and Android scope
-      description: Known NanoKVM application/hardware dependency and Android versions or device types.
+      label: Appliance and Android compatibility
+      description: Include the appliance model, application or firmware version, and any Android device requirements.
   - type: dropdown
     id: risk
     attributes:

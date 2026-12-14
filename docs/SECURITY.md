@@ -1,4 +1,6 @@
-# Technical security model
+# NanoKVM Mobile technical security model
+
+For the GL-RM1 transport, verification codes and console input, see [Comet Mobile security](../release/comet/SECURITY.md).
 
 This document defines NanoKVM Mobile's implemented security boundaries, threat
 assumptions, accepted risks, and verification expectations. Vulnerability
