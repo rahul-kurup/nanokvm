@@ -225,9 +225,10 @@ fun ProfilesScreen(
                     item { ProfilesEmptyState(onAdd = onAdd, enabled = canAdd) }
                 } else {
                     items(profiles, key = HostProfile::id) { profile ->
+                        val hasSavedPassword = profile.password.isNotEmpty() || profile.id in savedPasswordProfileIds
                         ProfileCard(
                             profile = profile,
-                            hasSavedPassword = profile.id in savedPasswordProfileIds,
+                            hasSavedPassword = hasSavedPassword,
                             actionsEnabled = profileActionsEnabled && !profileStorageBusy,
                             stackActions = stackActions,
                             onEdit = { onEdit(profile) },
@@ -248,9 +249,10 @@ fun ProfilesScreen(
     }
 
     passwordEntryProfile?.let { profile ->
+        val hasSavedPassword = profile.password.isNotEmpty() || profile.id in savedPasswordProfileIds
         PasswordDialog(
             profile = profile,
-            hasSavedPassword = profile.id in savedPasswordProfileIds,
+            hasSavedPassword = hasSavedPassword,
             canSavePassword = canSavePassword,
             onDismiss = onDismissPassword,
             onRemoveSavedPassword = { onRemoveSavedCredential(profile.id) },
@@ -714,8 +716,8 @@ private fun PasswordDialog(
     onConnect: (String, Boolean) -> Unit,
 ) {
     // Only the re-entry hint survives recreation. Passwords and the opt-in stay ephemeral.
-    var password by remember(profile.id) { mutableStateOf("") }
-    var hadPassword by rememberSaveable(profile.id) { mutableStateOf(false) }
+    var password by remember(profile.id) { mutableStateOf(profile.password) }
+    var hadPassword by rememberSaveable(profile.id) { mutableStateOf(profile.password.isNotEmpty()) }
     var savePassword by remember(profile.id) { mutableStateOf(false) }
     val submit = {
         val entry = password
@@ -875,6 +877,7 @@ fun ProfileEditorScreen(
     }
     var requiresTotp by rememberSaveable(initial.id) { mutableStateOf(initial.requiresTotp) }
     var username by rememberSaveable(initial.id) { mutableStateOf(initial.username) }
+    var password by rememberSaveable(initial.id) { mutableStateOf(initial.password) }
     var confirmDelete by remember { mutableStateOf(false) }
     var confirmRemovePassword by remember { mutableStateOf(false) }
     var hostEdited by rememberSaveable(initial.id) { mutableStateOf(false) }
@@ -887,6 +890,7 @@ fun ProfileEditorScreen(
         useHttps = true,
         username = username.trim(),
         requiresTotp = requiresTotp,
+        password = password,
     )
     val issue = ProfileInputPolicy.issue(prospectiveProfile)
     val valid = portValue != null && issue == null
@@ -1031,6 +1035,17 @@ fun ProfileEditorScreen(
                             supportingText = if (usernameError) {
                                 { Text(stringResource(R.string.profile_username_error)) }
                             } else null,
+                        )
+                        OutlinedTextField(
+                            value = password,
+                            onValueChange = {
+                                password = ProfileInputPolicy.boundPassword(it)
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            label = { Text(stringResource(R.string.profile_password_label)) },
+                            singleLine = true,
+                            visualTransformation = PasswordVisualTransformation(),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         )
                         if (DeviceTarget.supportsTotp) Row(
                             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)

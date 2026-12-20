@@ -13,6 +13,7 @@ data class HostProfile(
     val useHttps: Boolean = true,
     val username: String = "admin",
     val requiresTotp: Boolean = false,
+    val password: String = "",
     val trustedCertificateSha256: String? = null,
 ) {
     val authority: String
