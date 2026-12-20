@@ -190,9 +190,10 @@ fun ProfilesScreen(
                     item { ProfilesEmptyState(onAdd = onAdd) }
                 } else {
                     items(profiles, key = HostProfile::id) { profile ->
+                        val hasSavedPassword = profile.password.isNotEmpty() || profile.id in savedPasswordProfileIds
                         ProfileCard(
                             profile = profile,
-                            hasSavedPassword = profile.id in savedPasswordProfileIds,
+                            hasSavedPassword = hasSavedPassword,
                             onEdit = { onEdit(profile) },
                             onConnect = { onPrepareConnection(profile) },
                         )
@@ -211,9 +212,10 @@ fun ProfilesScreen(
     }
 
     passwordEntryProfile?.let { profile ->
+        val hasSavedPassword = profile.password.isNotEmpty() || profile.id in savedPasswordProfileIds
         PasswordDialog(
             profile = profile,
-            hasSavedPassword = profile.id in savedPasswordProfileIds,
+            hasSavedPassword = hasSavedPassword,
             canSavePassword = canSavePassword,
             onDismiss = onDismissPassword,
             onRemoveSavedPassword = { onRemoveSavedCredential(profile.id) },
@@ -589,7 +591,7 @@ private fun PasswordDialog(
     onRemoveSavedPassword: () -> Unit,
     onConnect: (String, Boolean) -> Unit,
 ) {
-    var password by remember(profile.id) { mutableStateOf("") }
+    var password by remember(profile.id) { mutableStateOf(profile.password) }
     var savePassword by remember(profile.id) { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -684,6 +686,7 @@ fun ProfileEditorScreen(
         mutableStateOf(if (!initial.useHttps && initial.port == 80) "443" else initial.port.toString())
     }
     var username by rememberSaveable(initial.id) { mutableStateOf(initial.username) }
+    var password by rememberSaveable(initial.id) { mutableStateOf(initial.password) }
     var confirmDelete by remember { mutableStateOf(false) }
     var confirmRemovePassword by remember { mutableStateOf(false) }
     val portValue = port.toIntOrNull()
@@ -693,6 +696,7 @@ fun ProfileEditorScreen(
         port = portValue ?: initial.port,
         useHttps = true,
         username = username.trim(),
+        password = password,
     )
     val valid = portValue != null && ProfileInputPolicy.isValid(prospectiveProfile)
     val mutationInProgress = mutation != ProfileMutationUiState.Idle
@@ -780,6 +784,17 @@ fun ProfileEditorScreen(
                             modifier = Modifier.fillMaxWidth(),
                             label = { Text(stringResource(R.string.profile_username_label)) },
                             singleLine = true,
+                        )
+                        OutlinedTextField(
+                            value = password,
+                            onValueChange = {
+                                password = ProfileInputPolicy.boundPassword(it)
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            label = { Text(stringResource(R.string.profile_password_label)) },
+                            singleLine = true,
+                            visualTransformation = PasswordVisualTransformation(),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         )
                         if (hasSavedPassword) {
                             Surface(

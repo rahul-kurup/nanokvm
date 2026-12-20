@@ -11,6 +11,7 @@ data class HostProfile(
     val port: Int = 443,
     val useHttps: Boolean = true,
     val username: String = "admin",
+    val password: String = "",
     val trustedCertificateSha256: String? = null,
 ) {
     val authority: String

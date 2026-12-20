@@ -117,6 +117,7 @@
     <string name="profile_port_label">Port</string>
     <string name="profile_port_error">Enter a port from 1 to 65535</string>
     <string name="profile_username_label">Username</string>
+    <string name="profile_password_label">Password (optional)</string>
     <string name="profile_saved_password_title">Saved password</string>
     <string name="profile_saved_password_description">Encrypted for this connection and unlocked with Android device authentication.</string>
     <string name="profile_password_saved_after_login_note">You can protect a password with Android device authentication after a successful login.</string>

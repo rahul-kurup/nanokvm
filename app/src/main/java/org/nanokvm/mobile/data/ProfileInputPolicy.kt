@@ -14,6 +14,7 @@ internal object ProfileInputPolicy {
     const val MAX_NAME_CHARS: Int = 128
     const val MAX_HOST_CHARS: Int = 253
     const val MAX_USERNAME_CHARS: Int = 256
+    const val MAX_PASSWORD_CHARS: Int = 256
 
     private const val MAX_ID_CHARS: Int = 128
 
@@ -37,12 +38,17 @@ internal object ProfileInputPolicy {
 
     fun boundUsername(value: String): String = value.take(MAX_USERNAME_CHARS)
 
+    fun boundPassword(value: String): String = value.take(MAX_PASSWORD_CHARS)
+
     private fun issue(profile: HostProfile): ProfileInputIssue? {
         if (!validText(profile.id, MAX_ID_CHARS)) return ProfileInputIssue.InvalidId
         if (!validText(profile.name, MAX_NAME_CHARS)) return ProfileInputIssue.InvalidName
         if (!validText(profile.host, MAX_HOST_CHARS)) return ProfileInputIssue.InvalidHost
         if (!validText(profile.username, MAX_USERNAME_CHARS)) {
             return ProfileInputIssue.InvalidUsername
+        }
+        if (profile.password.length > MAX_PASSWORD_CHARS || profile.password.any { it.isISOControl() }) {
+            return ProfileInputIssue.InvalidPassword
         }
         if (profile.port !in 1..65_535) return ProfileInputIssue.InvalidPort
         if (!profile.useHttps) return ProfileInputIssue.HttpsRequired
@@ -90,6 +96,7 @@ private enum class ProfileInputIssue(val message: String) {
     InvalidName("Profile name is invalid"),
     InvalidHost("Profile host is invalid"),
     InvalidUsername("Profile username is invalid"),
+    InvalidPassword("Profile password is invalid"),
     InvalidPort("Profile port is invalid"),
     HttpsRequired("Profile must use HTTPS"),
     InvalidCertificateFingerprint("Profile certificate fingerprint is invalid"),

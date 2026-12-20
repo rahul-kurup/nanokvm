@@ -724,6 +724,10 @@ class AppViewModel internal constructor(
 
     private fun continueAfterTrust(profile: HostProfile, unlockSavedCredential: Boolean) {
         pendingTrustIntent = null
+        if (profile.password.isNotEmpty()) {
+            connect(profile, profile.password.toCharArray())
+            return
+        }
         if (unlockSavedCredential) {
             val request = newCredentialRequest(CredentialPromptKind.Unlock, profile)
             pendingCredentialAction = PendingCredentialAction.Unlock(request, profile)

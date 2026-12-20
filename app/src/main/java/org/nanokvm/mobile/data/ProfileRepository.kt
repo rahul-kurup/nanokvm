@@ -157,6 +157,7 @@ private data class ProfileRecord(
     val port: Int = 443,
     @SerialName("https") val useHttps: Boolean = true,
     val username: String = "admin",
+    val password: String = "",
     @SerialName("certificate") val trustedCertificateSha256: String? = null,
 ) {
     fun toDomain(): HostProfile {
@@ -167,6 +168,7 @@ private data class ProfileRecord(
             port = port,
             useHttps = useHttps,
             username = username,
+            password = password,
             trustedCertificateSha256 = trustedCertificateSha256,
         )
         ProfileInputPolicy.requireValid(ProfileInputPolicy.prospectiveHttps(profile))
@@ -181,6 +183,7 @@ private data class ProfileRecord(
             port = profile.port,
             useHttps = profile.useHttps,
             username = profile.username,
+            password = profile.password,
             trustedCertificateSha256 = profile.trustedCertificateSha256,
         )
     }
