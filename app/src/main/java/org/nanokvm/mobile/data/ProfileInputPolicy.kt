@@ -61,7 +61,7 @@ internal object ProfileInputPolicy {
         RegexOption.IGNORE_CASE,
     )
 
-    private fun issue(profile: HostProfile): ProfileInputIssue? {
+    fun issue(profile: HostProfile): ProfileInputIssue? {
         if (!validText(profile.id, MAX_ID_CHARS)) return ProfileInputIssue.InvalidId
         if (!validText(profile.name, MAX_NAME_CHARS)) return ProfileInputIssue.InvalidName
         if (!validText(profile.host, MAX_HOST_CHARS)) return ProfileInputIssue.InvalidHost
