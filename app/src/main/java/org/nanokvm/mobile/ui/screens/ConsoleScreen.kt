@@ -26,6 +26,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
@@ -61,6 +63,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -101,6 +104,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -114,7 +118,9 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
 import androidx.window.core.layout.WindowSizeClass.Companion.WIDTH_DP_EXPANDED_LOWER_BOUND
 import androidx.window.core.layout.WindowSizeClass.Companion.WIDTH_DP_MEDIUM_LOWER_BOUND
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -1461,6 +1467,9 @@ private data class ConsoleContentState(
 
 @Composable
 private fun ConsoleMainContent(state: ConsoleContentState) {
+    var quickActionsMinimized by rememberSaveable { mutableStateOf(false) }
+    var quickActionsOffsetX by rememberSaveable { mutableFloatStateOf(0f) }
+    var quickActionsOffsetY by rememberSaveable { mutableFloatStateOf(0f) }
     Box(Modifier.fillMaxSize()) {
         ConsoleBody(
             modifier = Modifier.fillMaxSize(),
@@ -1494,15 +1503,44 @@ private fun ConsoleMainContent(state: ConsoleContentState) {
             onDisconnect = state.onDisconnect,
         )
         if (!state.viewNavigationVisible) {
-            ConsoleQuickActions(
-                session = state.session,
-                keyboardVisible = state.keyboardVisible,
-                showLabels = state.showQuickActionLabels,
-                onKeyboard = state.onKeyboard,
-                onClipboard = state.onClipboard,
-                onOpenControls = state.onOpenControls,
-                modifier = Modifier.align(Alignment.CenterEnd).padding(end = 8.dp),
-            )
+            if (quickActionsMinimized) {
+                val expandLabel = stringResource(R.string.console_expand_quick_actions)
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.CenterEnd)
+                        .padding(end = 4.dp)
+                        .offset { IntOffset(quickActionsOffsetX.roundToInt(), quickActionsOffsetY.roundToInt()) }
+                        .pointerInput(Unit) {
+                            detectDragGestures { change, dragAmount ->
+                                change.consume()
+                                quickActionsOffsetX += dragAmount.x
+                                quickActionsOffsetY += dragAmount.y
+                            }
+                        },
+                ) {
+                    FilledTonalIconButton(
+                        onClick = { quickActionsMinimized = false },
+                        modifier = Modifier
+                            .semantics { contentDescription = expandLabel }
+                            .testTag("console-quick-actions-minimized"),
+                    ) {
+                        Icon(Icons.Default.Visibility, contentDescription = null)
+                    }
+                }
+            } else {
+                ConsoleQuickActions(
+                    session = state.session,
+                    keyboardVisible = state.keyboardVisible,
+                    showLabels = state.showQuickActionLabels,
+                    onKeyboard = state.onKeyboard,
+                    onClipboard = state.onClipboard,
+                    onOpenControls = state.onOpenControls,
+                    onMinimize = { quickActionsMinimized = true },
+                    modifier = Modifier
+                        .align(Alignment.CenterEnd)
+                        .padding(end = 8.dp),
+                )
+            }
         }
     }
 }
@@ -1564,6 +1602,7 @@ private fun ConsoleBody(
                         onKeyboard = onKeyboard,
                         onClipboard = onClipboard,
                         onOpenControls = onOpenControls,
+                        showMinimize = false,
                     )
                 },
                 modifier = Modifier.fillMaxSize(),
@@ -1726,6 +1765,8 @@ private fun ConsoleQuickActions(
     onKeyboard: () -> Unit,
     onClipboard: () -> Unit,
     onOpenControls: () -> Unit,
+    onMinimize: () -> Unit = {},
+    showMinimize: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
     val consoleColors = LocalConsoleColorScheme.current
@@ -1794,6 +1835,15 @@ private fun ConsoleQuickActions(
             statusIcon = sessionStatusIcon(session.connection),
             statusColor = sessionStatusColor(session),
         )
+        if (showMinimize) {
+            ConsoleQuickAction(
+                icon = Icons.Default.VisibilityOff,
+                visibleLabel = null,
+                actionDescription = stringResource(R.string.console_minimize_quick_actions),
+                onClick = onMinimize,
+                tag = "console-quick-actions-minimize",
+            )
+        }
     }
     if (!showLabels) {
         Box(modifier.testTag("console-quick-actions")) {

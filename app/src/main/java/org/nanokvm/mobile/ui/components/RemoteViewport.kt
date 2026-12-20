@@ -35,6 +35,8 @@ import androidx.compose.material.icons.filled.DragHandle
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.KeyboardArrowRight
@@ -44,6 +46,7 @@ import androidx.compose.material.icons.filled.ZoomIn
 import androidx.compose.material.icons.filled.ZoomOut
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -328,10 +331,13 @@ fun RemoteViewport(
     // Reset synchronously when the navigation pad is hidden or re-docked. An asynchronous
     // LaunchedEffect can race the first expand tap after re-docking and immediately collapse it.
     var viewControlsVisible by remember(viewNavigationVisible) { mutableStateOf(false) }
+    var viewNavMinimized by rememberSaveable { mutableStateOf(false) }
+    var viewNavMinOffsetX by rememberSaveable { mutableFloatStateOf(0f) }
+    var viewNavMinOffsetY by rememberSaveable { mutableFloatStateOf(0f) }
     LaunchedEffect(pointerMode) {
         if (pointerMode == PointerMode.Captured) viewControlsVisible = false
     }
-    BackHandler(enabled = viewNavigationVisible && viewControlsVisible) {
+    BackHandler(enabled = viewNavigationVisible && !viewNavMinimized && viewControlsVisible) {
         viewControlsVisible = false
     }
 
@@ -576,50 +582,80 @@ fun RemoteViewport(
         }
 
         if (viewNavigationVisible) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .offset { IntOffset(0, viewNavigationTopPx) }
-                    .widthIn(max = VIEW_NAVIGATION_MAX_WIDTH_DP.dp)
-                    .fillMaxWidth()
-                    .zIndex(2f),
-            ) {
-                ViewNavigationPad(
-                    contentScale = transform.contentScale,
-                    scaleMode = transform.scaleMode,
-                    remoteWidth = remoteWidth,
-                    remoteHeight = remoteHeight,
-                    positionFraction = activeViewNavigationPosition.floatValue,
-                    controlsVisible = viewControlsVisible,
-                    onToggleControls = { viewControlsVisible = !viewControlsVisible },
-                    onMoveBy = { deltaY ->
-                        if (viewNavigationTravelPx > 0) {
-                            activeViewNavigationPosition.floatValue = (
-                                activeViewNavigationPosition.floatValue +
-                                    deltaY / viewNavigationTravelPx.toFloat()
-                                ).coerceIn(0f, 1f)
-                        }
-                    },
-                    onMoveTo = { position ->
-                        activeViewNavigationPosition.floatValue = position.coerceIn(0f, 1f)
-                    },
-                    onCyclePosition = {
-                        activeViewNavigationPosition.floatValue = nextViewNavigationPosition(
-                            activeViewNavigationPosition.floatValue,
-                        )
-                    },
-                    input = input,
-                    scrollSensitivity = normalizedScrollSensitivity,
-                    onPan = { delta -> panView(delta) },
-                    onZoom = { multiplier -> zoomView(multiplier) },
+            if (viewNavMinimized) {
+                val expandLabel = stringResource(R.string.console_expand_quick_actions)
+                Box(
                     modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .offset {
+                            IntOffset(
+                                viewNavMinOffsetX.roundToInt(),
+                                viewNavigationTopPx + viewNavMinOffsetY.roundToInt(),
+                            )
+                        }
+                        .zIndex(2f)
+                        .pointerInput(Unit) {
+                            detectDragGestures { change, dragAmount ->
+                                change.consume()
+                                viewNavMinOffsetX += dragAmount.x
+                                viewNavMinOffsetY += dragAmount.y
+                            }
+                        },
+                ) {
+                    FilledTonalIconButton(
+                        onClick = { viewNavMinimized = false },
+                        modifier = Modifier.semantics { contentDescription = expandLabel },
+                    ) {
+                        Icon(Icons.Default.Visibility, contentDescription = null)
+                    }
+                }
+            } else {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .offset { IntOffset(0, viewNavigationTopPx) }
+                        .widthIn(max = VIEW_NAVIGATION_MAX_WIDTH_DP.dp)
                         .fillMaxWidth()
-                        .testTag("view-navigation-panel")
-                        .onSizeChanged { viewNavigationPanelSize = it },
-                )
+                        .zIndex(2f),
+                ) {
+                    ViewNavigationPad(
+                        contentScale = transform.contentScale,
+                        scaleMode = transform.scaleMode,
+                        remoteWidth = remoteWidth,
+                        remoteHeight = remoteHeight,
+                        positionFraction = activeViewNavigationPosition.floatValue,
+                        controlsVisible = viewControlsVisible,
+                        onToggleControls = { viewControlsVisible = !viewControlsVisible },
+                        onMinimize = { viewNavMinimized = true },
+                        onMoveBy = { deltaY ->
+                            if (viewNavigationTravelPx > 0) {
+                                activeViewNavigationPosition.floatValue = (
+                                    activeViewNavigationPosition.floatValue +
+                                        deltaY / viewNavigationTravelPx.toFloat()
+                                    ).coerceIn(0f, 1f)
+                            }
+                        },
+                        onMoveTo = { position ->
+                            activeViewNavigationPosition.floatValue = position.coerceIn(0f, 1f)
+                        },
+                        onCyclePosition = {
+                            activeViewNavigationPosition.floatValue = nextViewNavigationPosition(
+                                activeViewNavigationPosition.floatValue,
+                            )
+                        },
+                        input = input,
+                        scrollSensitivity = normalizedScrollSensitivity,
+                        onPan = { delta -> panView(delta) },
+                        onZoom = { multiplier -> zoomView(multiplier) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("view-navigation-panel")
+                            .onSizeChanged { viewNavigationPanelSize = it },
+                    )
+                }
             }
         }
-        if (viewNavigationVisible && !viewControlsVisible) {
+        if (viewNavigationVisible && !viewNavMinimized && !viewControlsVisible) {
             Box(
                 modifier = Modifier
                     .align(Alignment.TopCenter)
@@ -638,7 +674,7 @@ fun RemoteViewport(
                 }
             }
         }
-        if (viewNavigationVisible && viewControlsVisible) {
+        if (viewNavigationVisible && !viewNavMinimized && viewControlsVisible) {
             Box(
                 modifier = Modifier
                     .align(Alignment.TopCenter)
@@ -741,6 +777,7 @@ private fun ViewNavigationPad(
     positionFraction: Float,
     controlsVisible: Boolean,
     onToggleControls: () -> Unit,
+    onMinimize: () -> Unit,
     onMoveBy: (Float) -> Unit,
     onMoveTo: (Float) -> Unit,
     onCyclePosition: () -> Unit,
@@ -885,6 +922,15 @@ private fun ViewNavigationPad(
                             stringResource(R.string.console_pan_zoom_hint),
                             style = MaterialTheme.typography.labelLarge,
                             color = consoleColors.onSurfaceMuted,
+                        )
+                    }
+                    IconButton(
+                        onClick = onMinimize,
+                        modifier = Modifier.testTag("view-navigation-minimize"),
+                    ) {
+                        Icon(
+                            Icons.Default.VisibilityOff,
+                            contentDescription = stringResource(R.string.console_minimize_quick_actions),
                         )
                     }
                     IconButton(

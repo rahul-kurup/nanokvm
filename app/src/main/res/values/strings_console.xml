@@ -144,6 +144,8 @@
     <string name="console_quick_clipboard">Clipboard</string>
     <string name="console_quick_stop">Stop</string>
     <string name="console_quick_controls">Controls</string>
+    <string name="console_minimize_quick_actions">Hide quick actions bar</string>
+    <string name="console_expand_quick_actions">Show quick actions bar</string>
     <string name="console_stopping_clipboard_typing_progress">Stopping clipboard typing: %1$d of %2$d</string>
     <string name="console_cancel_clipboard_typing_progress">Cancel clipboard typing · %1$d of %2$d</string>
     <string name="console_multiplier_format">%1$.1f×</string>
