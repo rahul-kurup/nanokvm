@@ -35,7 +35,8 @@ fi
 
 ./gradlew :app:assembleRelease "$@"
 
-UNSIGNED="app/build/outputs/apk/release/app-release-unsigned.apk"
+RELEASE_TARGET="${RELEASE_TARGET:-nano}"
+UNSIGNED="app/build/outputs/apk/$RELEASE_TARGET/release/app-$RELEASE_TARGET-release-unsigned.apk"
 APK="app/build/release.apk"
 if [[ ! -f "$UNSIGNED" ]]; then
   echo "Release APK not found: $UNSIGNED" >&2
