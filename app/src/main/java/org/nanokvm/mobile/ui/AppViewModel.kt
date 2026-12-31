@@ -124,7 +124,7 @@ data class AppUiState(
     val quickZoomPercent: Int = DEFAULT_QUICK_ZOOM_PERCENT,
     val showPanBarInstructions: Boolean = false,
     val keyboardLayout: KeyboardLayout = KeyboardLayout.Us,
-    val trackpadDefault: Boolean = false,
+    val trackpadDefault: Boolean = true,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val useDynamicColor: Boolean = true,
     val mjpegFrameDetectionEnabled: Boolean = false,

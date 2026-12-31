@@ -254,7 +254,7 @@ private val pointerModeSaver = Saver<PointerMode, String>(
     restore = { saved ->
         PointerMode.entries.firstOrNull { it.name == saved }
             ?.takeUnless { it == PointerMode.Captured }
-            ?: PointerMode.Direct
+            ?: PointerMode.Trackpad
     },
 )
 
@@ -324,7 +324,7 @@ internal fun ConsoleScreen(
     readSensitiveWorkGeneration: (() -> Long)? = null,
     defaultKeyboardLayout: KeyboardLayout = KeyboardLayout.Us,
     onKeyboardDefaultChange: (KeyboardLayout) -> Unit = {},
-    defaultTrackpad: Boolean = false,
+    defaultTrackpad: Boolean = true,
     onTrackpadDefaultChange: (Boolean) -> Unit = {},
     scrollSensitivity: Float = DEFAULT_SCROLL_SENSITIVITY,
     onScrollSensitivityChange: (Float) -> Unit,

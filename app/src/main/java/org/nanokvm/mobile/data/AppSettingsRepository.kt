@@ -54,7 +54,7 @@ data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val useDynamicColor: Boolean = true,
     val keyboardLayout: KeyboardLayout = KeyboardLayout.Us,
-    val trackpadDefault: Boolean = false,
+    val trackpadDefault: Boolean = true,
     /** Browser-equivalent local preference; NanoKVM 2.4.3 exposes no state read endpoint. */
     val mjpegFrameDetectionEnabled: Boolean = false,
 )
@@ -101,7 +101,7 @@ class AppSettingsRepository(
                 keyboardLayout = KeyboardLayout.entries.firstOrNull {
                     it.name == preferences[keyboardLayoutKey]
                 } ?: KeyboardLayout.Us,
-                trackpadDefault = preferences[trackpadDefaultKey] ?: false,
+                trackpadDefault = preferences[trackpadDefaultKey] ?: true,
                 mjpegFrameDetectionEnabled = preferences[mjpegFrameDetectionKey] ?: false,
             )
         }
